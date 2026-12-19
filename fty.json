@@ -1,5 +1,5 @@
 {
-  "spider": "./jar/fan.txt;md5;e92ad96b0da5e4f352274fd3432d7206",
+  "spider": "./jar/fan.txt;md5;59126ce800be5972d1d4864b024aaabb",
   "wallpaper": "https://动态壁纸.饭.eu.org/",
   "sites": [
     {"key": "点我切源","name": "片单┃ <Fix夸父AI瓜子看球>","type": 3,"api": "csp_DouDouGuard","indexs": 1,"searchable": 0,"quickSearch": 0,"changeable": 0},
