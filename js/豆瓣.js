@@ -3,7 +3,6 @@ import {dual, getJSON, DEFAULT_UA} from "../lib/dual.js";
 const API = "https://frodo.douban.com/rexxar/api/v2";
 const KEY = "apikey=0ac44ae016490db2204ce0a042db2916";
 const SUGGEST = "https://movie.douban.com/j/subject_suggest";
-const USER_ID = "2297669";
 const LIMIT = 30;
 
 // 豆瓣接口要求小程序 UA + 指定 Referer；这里通过 dual.js 的 headers 覆盖默认 UA，
@@ -15,7 +14,6 @@ const HEADERS = {
 };
 
 const CLASSES = [
-    {type_id: "interests", type_name: "我的豆瓣"},
     {type_id: "hot_gaia", type_name: "热门电影"},
     {type_id: "tv_hot", type_name: "热播剧集"},
     {type_id: "show_hot", type_name: "热播综艺"},
@@ -44,23 +42,6 @@ function all(label) {
 
 // 与旧 js/drpy.js 的 filter 保持一致，缺了它分类页就没有筛选条。
 const FILTERS = {
-    interests: [
-        {
-            key: "status", name: "状态", value: [
-                {n: "想看", v: "mark"},
-                {n: "在看", v: "doing"},
-                {n: "看过", v: "done"}
-            ]
-        },
-        {
-            key: "subtype_tag", name: "形式", value: [
-                {n: "全部", v: ""},
-                {n: "电影", v: "movie"},
-                {n: "电视", v: "tv"}
-            ]
-        },
-        {key: "year_tag", name: "年代", value: [{n: "全部", v: "全部"}].concat(vals(YEARS))}
-    ],
     hot_gaia: [
         {
             key: "sort", name: "排序", value: [
@@ -228,17 +209,7 @@ const logic = {
         let data = {};
         let rows = [];
 
-        if (tid === "interests") {
-            const status = pick(ext, "status") || "mark";
-            const subtype = pick(ext, "subtype_tag");
-            const year = pick(ext, "year_tag") || "全部";
-            const url = API + "/user/" + USER_ID + "/interests?type=movie&status=" + status
-                + "&subtype_tag=" + encodeURIComponent(subtype)
-                + "&year_tag=" + encodeURIComponent(year)
-                + "&start=" + start + "&count=" + LIMIT + "&" + KEY;
-            data = await getJSON(url, opts());
-            rows = (data.interests || []).map(it => it.subject).filter(Boolean);
-        } else if (tid === "hot_gaia") {
+        if (tid === "hot_gaia") {
             const area = pick(ext, "area") || "全部";
             const sort = pick(ext, "sort") || "recommend";
             const url = API + "/movie/hot_gaia?area=" + encodeURIComponent(area) + "&sort=" + sort
